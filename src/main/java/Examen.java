@@ -82,7 +82,7 @@ public class Examen {
                 System.out.println("========================================");
                 System.out.println("          Programa finalizado");
             } else if (opcion==maxopc-1) {
-                //ordenar();
+                ordenar();
                 menu();
             } else if (opcion==maxopc-2) {
                 mostrarpromedios();
@@ -93,6 +93,55 @@ public class Examen {
             } else{
                 capturar_calificaciones(opcion);
                 menu();
+            }
+        }
+    }
+
+    private static void ordenar() {
+        if(alumnos_registrados&&calificaciones_registradas){
+            promediar();
+            ordenamiento();
+            System.out.println("================================================================\n" +
+                    "                   ALUMNOS ORDENADOS POR PROMEDIO\n" +
+                    "================================================================");
+            System.out.print("  Alumno");
+            for (int x=0; x < materias.length; x++){
+                System.out.print("   "+materias[x]+"   ");
+            }
+            System.out.println("  Promedio");
+            System.out.println("-----------------------------------------------------");
+            for (int y=0; y < calificaciones.length; y++){
+                System.out.print(" "+alumnos[y]+ "    ");
+                for (int z=0; z < calificaciones[y].length; z++){
+                    System.out.print("    "+calificaciones[y][z]+"    ");
+                }
+                System.out.print(promedios[y]);
+                System.out.println();
+            }
+            System.out.println("================================================================");
+        } else if (!alumnos_registrados) {
+            System.out.println(" ! Ingrese los nombres de los alumnos \n" +
+                               "   antes de siquiera ordenar algún dato.");
+        }else{
+            System.out.println(" ! Ingrese algunas calificaciones  \n" +
+                               "   antes de siquiera ordenar algún dato.");
+        }
+    }
+
+    private static void ordenamiento() {
+        for (int x=0; x < promedios.length; x++){
+            for (int y=x+1; y < promedios.length; y++){
+                if(promedios[x]<promedios[y]){
+                    double aux_promedios = promedios[x];
+                    promedios[x] = promedios[y];
+                    promedios[y] = aux_promedios;
+                    String aux_alumnos = alumnos[x];
+                    alumnos[x] = alumnos[y];
+                    alumnos[y] = aux_alumnos;
+                    double[] aux_calificaciones= calificaciones[x];
+                    calificaciones[x] = calificaciones[y];
+                    calificaciones[y] = aux_calificaciones;
+                }
             }
         }
     }
@@ -148,7 +197,7 @@ public class Examen {
                 }
                 System.out.println();
             }
-            System.out.println();
+            System.out.println("=====================================================");
         } else if (!alumnos_registrados) {
             System.out.println(" ! Ingrese los nombres de los alumnos \n" +
                                "   antes de visualizar algún registro.");
