@@ -6,6 +6,7 @@ public class Examen {
     static double[][] calificaciones;
     static double[] promedios;
     static boolean alumnos_registrados= false;
+    static boolean calificaciones_registradas = false;
 
     static int recibir_enteros(int min, int max){
         boolean repeticion = true;
@@ -84,15 +85,76 @@ public class Examen {
                 //ordenar();
                 menu();
             } else if (opcion==maxopc-2) {
-                //mostrarpromedios();
+                mostrarpromedios();
                 menu();
             } else if (opcion==maxopc-3) {
-                //mostrar calificaciones();
+                mostrar_calificaciones();
                 menu();
             } else{
                 capturar_calificaciones(opcion);
                 menu();
             }
+        }
+    }
+
+    private static void mostrarpromedios() {
+        if(alumnos_registrados&&calificaciones_registradas){
+            promediar();
+            System.out.println("========================================\n" +
+                    "         PROMEDIOS POR ALUMNO\n" +
+                    "========================================");
+            System.out.println( " Alumno                          Promedio");
+            System.out.println( "----------------------------------------");
+            for (int x =0; x < promedios.length; x++){
+                System.out.print(" "+ alumnos[x]+"                             "+ promedios[x]);
+                System.out.println();
+            }
+            System.out.println( "========================================");
+        } else if (!alumnos_registrados) {
+            System.out.println(" ! Ingrese los nombres de los alumnos \n" +
+                    "   antes de visualizar algún registro.");
+        }else{
+            System.out.println(" ! Ingrese algunas calificaciones  \n" +
+                    "   antes de visualizar algún registro.");
+        }
+    }
+
+    private static void promediar() {
+        double sumatoria =0;
+        for (int x =0; x < calificaciones.length; x++){
+            for (int y =0; y < calificaciones[x].length; y++){
+                sumatoria += calificaciones[x][y];
+            }
+            promedios[x]= (sumatoria)/(calificaciones.length);
+            sumatoria =0;
+        }
+    }
+
+    private static void mostrar_calificaciones() {
+        if(alumnos_registrados&&calificaciones_registradas){
+            System.out.println("=====================================================\n" +
+                    "                   CALIFICACIONES\n" +
+                    "=====================================================");
+            System.out.print(" Alumno");
+            for (int x=0; x < materias.length; x++){
+                System.out.print("  "+materias[x]+"  ");
+            }
+            System.out.println();
+            System.out.println("-----------------------------------------------------");
+            for (int y=0; y < calificaciones.length; y++){
+                System.out.print(" "+alumnos[y]+ "    ");
+                for (int z=0; z < calificaciones[y].length; z++){
+                    System.out.print("    "+calificaciones[y][z]+"    ");
+                }
+                System.out.println();
+            }
+            System.out.println();
+        } else if (!alumnos_registrados) {
+            System.out.println(" ! Ingrese los nombres de los alumnos \n" +
+                               "   antes de visualizar algún registro.");
+        } else{
+            System.out.println(" ! Ingrese algunas calificaciones  \n" +
+                               "   antes de visualizar algún registro.");
         }
     }
 
@@ -109,6 +171,7 @@ public class Examen {
             }
 
             System.out.println("\nCalificaciones registradas correctamente.");
+            calificaciones_registradas= true;
         }else{
             System.out.println(" ! Ingrese los nombres de los alumnos \n" +
                                "   antes de comenzar con algun registro.");
